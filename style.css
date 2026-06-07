@@ -1,0 +1,107 @@
+/*
+  style.css - Luxury Birthday single-page site
+  Dark luxury palette with glassmorphism and 3D effects
+*/
+:root{
+  --bg:#050308;
+  --glass-bg:rgba(255,255,255,0.04);
+  --muted:rgba(255,255,255,0.6);
+  --accent-gold:#d4af37;
+  --accent-purple:#6d2bd6;
+  --accent-blue:#00d4ff;
+  --glass-border:rgba(255,255,255,0.06);
+  --glass-blur:12px;
+  --glass-shadow:0 8px 30px rgba(2,2,10,0.6);
+  --max-width:1200px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial}
+body{background:radial-gradient(1200px 600px at 10% 10%, rgba(109,43,214,0.08), transparent),
+       linear-gradient(180deg,#06060a 0%, #040205 60%);color:#fff;overflow-x:hidden}
+
+/* Canvas layers
+   Positioned absolutely to allow overlapping particle systems */
+.canvas-layer{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1}
+
+/* Header controls */
+.controls{position:fixed;top:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;width:calc(100% - 40px);max-width:var(--max-width);z-index:50}
+.brand{font-weight:700;letter-spacing:1px;font-size:18px;color:var(--accent-gold)}
+.controls-right{display:flex;gap:10px}
+.glass-btn{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));border:1px solid var(--glass-border);padding:10px 14px;border-radius:12px;color:var(--muted);backdrop-filter:blur(var(--glass-blur));box-shadow:var(--glass-shadow);cursor:pointer}
+.glass-btn.primary{background:linear-gradient(90deg, rgba(212,175,55,0.12), rgba(0,212,255,0.06));color:#fff;border-color:rgba(212,175,55,0.18)}
+
+/* Loading overlay */
+.loading{position:fixed;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.9));display:flex;align-items:center;justify-content:center;z-index:9999}
+.loader{display:flex;flex-direction:column;align-items:center;gap:18px}
+.logo{font-size:48px}
+.dots span{display:inline-block;width:10px;height:10px;margin:0 6px;background:linear-gradient(90deg,var(--accent-gold),var(--accent-blue));border-radius:50%;animation:dot 1s infinite}
+.dots span:nth-child(2){animation-delay:0.15s}.dots span:nth-child(3){animation-delay:0.3s}
+@keyframes dot{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+
+main{position:relative;z-index:10}
+.section{padding:80px 20px;max-width:var(--max-width);margin:0 auto}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;padding-top:120px}
+.overlay{width:100%;padding:40px;border-radius:18px;display:block}
+.hero-row{display:flex;gap:40px;align-items:center;justify-content:center;flex-wrap:wrap}
+.title{font-size:64px;margin:0;background:linear-gradient(90deg,var(--accent-gold),var(--accent-purple));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.subtitle{color:var(--muted);margin:6px 0 18px}
+
+.cake-scene{width:380px;height:320px;display:flex;align-items:center;justify-content:center;perspective:1200px}
+.cake{width:240px;height:200px;position:relative;transform-style:preserve-3d;transition:transform 0.6s cubic-bezier(.2,.9,.2,1)}
+.cake-layer{position:absolute;left:50%;transform:translateX(-50%);border-radius:18px;width:220px}
+.layer-1{bottom:0;height:80px;background:linear-gradient(180deg,#222 0%, #3a1f4d 100%);box-shadow:0 20px 40px rgba(0,0,0,0.6), inset 0 -6px 20px rgba(0,0,0,0.4)}
+.layer-2{bottom:60px;height:60px;background:linear-gradient(180deg,#2b0f2f 0%, #5b2bd6 100%);box-shadow:0 12px 30px rgba(0,0,0,0.6)}
+.layer-3{bottom:110px;height:40px;background:linear-gradient(180deg,#111 0%, #1b1730 100%);width:180px}
+.candles{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;gap:12px}
+.candle{width:8px;height:40px;background:linear-gradient(180deg,#fff,#ffd6b3);border-radius:6px;position:relative;cursor:pointer;box-shadow:0 4px 8px rgba(0,0,0,0.5)}
+.candle .flame{position:absolute;left:50%;top:-12px;transform:translateX(-50%);width:14px;height:18px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 30% 30%, #fff7b2 0%, #ffae00 40%, rgba(255,100,0,0.9) 70%);opacity:0;filter:drop-shadow(0 8px 10px rgba(255,160,30,0.2));transition:opacity 240ms}
+.candle.lit .flame{opacity:1;animation:flame 600ms infinite}
+@keyframes flame{0%{transform:translateX(-50%) scale(0.95)}50%{transform:translateX(-50%) scale(1.06)}100%{transform:translateX(-50%) scale(0.95)}}
+
+.hero-info{min-width:280px;display:flex;flex-direction:column;gap:18px}
+.countdown{display:flex;gap:16px;padding:12px;border-radius:12px;align-items:center;justify-content:space-between}
+.countdown div{display:flex;flex-direction:column;align-items:center}
+.countdown span{font-size:28px;color:var(--accent-gold);font-weight:700}
+
+.typewriter{padding:12px;border-radius:10px;min-height:54px}
+.hero-actions{display:flex;gap:12px}
+
+/* Gifts grid */
+.gifts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px}
+.gift{background:linear-gradient(180deg,#161219, #0b0610);padding:18px;border-radius:14px;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;transform-style:preserve-3d}
+.gift .lid{position:absolute;top:8px;left:8px;right:8px;height:40%;background:linear-gradient(90deg,var(--accent-gold),var(--accent-purple));border-radius:10px 10px 6px 6px;transform-origin:center top;transition:transform 600ms cubic-bezier(.2,.9,.2,1)}
+.gift.open .lid{transform:rotateX(-75deg) translateY(-10px)}
+.gift .box-body{padding-top:44px}
+
+/* Gallery cards */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));padding:14px;border-radius:14px;transform-style:preserve-3d;transition:transform 300ms ease, box-shadow 300ms ease;box-shadow:0 8px 30px rgba(0,0,0,0.5)}
+.card:hover{transform:translateY(-12px) rotateX(8deg) rotateY(-6deg);box-shadow:0 24px 80px rgba(0,0,0,0.7)}
+.card .photo{height:140px;border-radius:10px;background:linear-gradient(135deg,var(--accent-purple),var(--accent-blue));display:flex;align-items:center;justify-content:center;font-weight:700}
+
+/* Timeline */
+.timeline-list{display:flex;flex-direction:column;gap:12px}
+.timeline-item{padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.2));display:flex;gap:12px;align-items:center}
+
+/* Guestbook */
+.guest-form{display:flex;flex-direction:column;gap:10px;padding:16px}
+.guest-form input, .guest-form textarea{background:transparent;border:1px solid var(--glass-border);padding:10px;border-radius:8px;color:#fff}
+.guest-list{margin-top:12px;display:flex;flex-direction:column;gap:10px;padding:12px}
+
+/* Final scene */
+.final{min-height:60vh;display:flex;align-items:center;justify-content:center}
+.giant-text{font-size:72px;font-weight:900;color:var(--accent-blue);text-transform:uppercase;letter-spacing:6px;transform:translateZ(60px);text-shadow:0 6px 30px rgba(0,212,255,0.12), 0 12px 60px rgba(109,43,214,0.12)}
+
+/* responsive */
+@media (max-width:900px){.title{font-size:40px}.cake-scene{width:260px;height:200px}.hero-row{gap:18px}.controls{top:12px}}
+
+/* small utilities */
+.glass{background:var(--glass-bg);border:1px solid var(--glass-border);backdrop-filter:blur(var(--glass-blur));box-shadow:var(--glass-shadow)}
+
+/* subtle parallax transform on hero */
+.parallax{transition:transform 0.2s ease}
+
+/* 3D text shine */
+.giant-text::after{content:'';position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(90deg,rgba(255,255,255,0.04),rgba(255,255,255,0.12),rgba(255,255,255,0.04));mix-blend-mode:overlay;pointer-events:none}
